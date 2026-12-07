@@ -16,6 +16,11 @@
       "source": "/plan/:code",
       "destination": "https://jbros-crm.pages.dev/plan/:code",
       "permanent": false
+    },
+    {
+      "source": "/photos/:code",
+      "destination": "https://jbros-crm.pages.dev/photos/:code",
+      "permanent": false
     }
   ]
 }
