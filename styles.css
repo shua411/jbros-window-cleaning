@@ -404,7 +404,7 @@ section[id]{scroll-margin-top:100px}
 .section__head{max-width:720px;margin:0 auto 2.6rem;text-align:center}
 /* section headings are black; width hugs the words so the wipe panel does too */
 .section__title{
-  font-size:clamp(1.6rem,3.4vw,2.6rem);
+  font-size:clamp(1.6rem,3.4vw,2.6rem);text-wrap:balance;
   width:fit-content;max-width:100%;margin-inline:auto;
   color:var(--text);
 }
@@ -1044,7 +1044,7 @@ body.modal-open{overflow:hidden}
     text-align:left;padding-bottom:.75rem;margin-bottom:.8rem;
   }
   .plan__top h3{font-size:1.02rem}
-  .plan__freq{font-size:.74rem;margin-top:.15rem}
+  .plan__freq{font-size:.74rem;margin-top:.2rem}  /* sits under the plan name */
   .plan__price{margin-top:0;align-items:flex-end}
   .plan__pct{font-size:1.35rem}
   .plan__off{font-size:.62rem;margin-top:.2rem}
