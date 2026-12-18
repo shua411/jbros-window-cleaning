@@ -1,7 +1,16 @@
 /* =========================================================
-   JBros — Meta ads landing page. One job: capture the lead.
+   Jbros — Meta ads landing page. One job: capture the lead.
    No nav, no distractions, mobile-first.
    ========================================================= */
+
+/* ---- the ad pages keep their own look: Anton headings and pill buttons
+   (the main site switched to Archivo and squared-off buttons) ---- */
+:root{--font-head:"Anton","Impact","Arial Narrow Bold",system-ui,sans-serif;--head-w:400;--head-x:100%}
+h1,h2,h3,h4,h5{letter-spacing:.015em;line-height:1.08}
+.btn{--pad:.9rem 1.6rem;font-size:.92rem;letter-spacing:.07em;border-radius:999px}
+.btn--sm{--pad:.55rem 1.05rem;font-size:.82rem}
+.btn--lg{--pad:1.05rem 2rem;font-size:1rem}
+.btn--ghost:hover{color:var(--blue1);border-color:var(--blue2);box-shadow:0 8px 30px rgba(66,155,248,.18);transform:translateY(-2px)}
 
 /* ---- header: logo + a tappable phone number, nothing else ---- */
 .lphead{padding:.9rem 0;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
@@ -315,30 +324,8 @@
 .lpcta .btn{width:100%;max-width:420px}
 .lpcta p{color:var(--muted);font-size:.85rem;margin-top:.7rem}
 
-/* ---- popup form ---- */
-body.modal-open{overflow:hidden}
-.qmodal{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:24px 18px;
-  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
-.qmodal[hidden]{display:none}
-.qmodal.open{opacity:1;visibility:visible;transition:opacity .15s ease,visibility 0s}
-.qmodal-veil{position:absolute;inset:0;background:rgba(6,6,6,.74);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-.qmodal-panel{position:relative;z-index:2;width:100%;max-width:620px;max-height:calc(100vh - 48px);overflow-y:auto;-webkit-overflow-scrolling:touch;
-  background:#fff;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.45);
-  opacity:0;transform:translateY(16px) scale(.98);
-  transition:opacity .15s ease,transform .25s cubic-bezier(.16,.84,.34,1)}
-.qmodal.open .qmodal-panel{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  .qmodal,.qmodal-panel{transition:none}
-  .qmodal-panel{transform:none}
-}
+/* ---- popup form (base popup styles live in styles.css) ---- */
 .qmodal .lpform{border:0;box-shadow:none;border-radius:0;background:transparent}
-.qmodal-x{position:absolute;top:12px;right:12px;z-index:3;width:36px;height:36px;border:0;background:transparent;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#9aa3b0;transition:.18s}
-.qmodal-x:hover{background:var(--bg);color:var(--text)}
-.qmodal-x svg{width:17px;height:17px;fill:currentColor}
-@media (max-width:520px){
-  .qmodal{padding:16px 14px}
-  .qmodal-panel{border-radius:14px;max-height:calc(100vh - 32px)}
-}
 
 /* location dropdown shows its placeholder in grey until they pick */
 .lpf select:required:invalid{color:var(--muted)}

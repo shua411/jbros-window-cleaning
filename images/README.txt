@@ -6,7 +6,7 @@ the site picks them up automatically the next time you refresh the
 page. That's it — no code edits required for any of these:
 
   LOGO
-    images/logo.png                 your round JBros logo
+    images/logo.png                 your round Jbros logo
                                     (export it as a PNG with a
                                     TRANSPARENT background, not white —
                                     it sits on a black site and glows blue)

@@ -1,5 +1,5 @@
 /* =========================================================
-   JBros Window Cleaning — interactions
+   Jbros Window Cleaning — interactions
    ========================================================= */
 (function () {
   "use strict";
@@ -76,18 +76,6 @@
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
-  /* ---- Seamless infinite city marquee ----
-     Clone the group until there are 8 identical copies; the CSS
-     animation shifts -50% (4 copies), so the loop never shows a gap
-     on any screen width. */
-  var track = document.querySelector(".citybar__track");
-  if (track) {
-    var group = track.querySelector(".citybar__group");
-    if (group) {
-      for (var g = 0; g < 7; g++) track.appendChild(group.cloneNode(true));
-    }
-  }
-
   /* ---- Reviews ticker: duplicate the group for a seamless loop ---- */
   var rvTrack = document.getElementById("rvbarTrack");
   if (rvTrack) {
@@ -97,7 +85,7 @@
 
   /* ---- Logo: reveal it once the file loads. Read the path off the <img>
      itself so this works from subfolders (e.g. /services/*.html) too. ---- */
-  var logoImg = document.querySelector(".brand__logo");
+  var logoImg = document.querySelector(".brand__logo:not(.brand__logo--white)");
   if (logoImg) {
     var logoTest = new Image();
     logoTest.onload = function () {
@@ -107,33 +95,50 @@
     };
     logoTest.src = logoImg.getAttribute("src");
   }
+  // the white logo (images/logo-white.png) sits over the hero; until that file
+  // exists the regular logo just stays put
+  var whiteLogo = document.querySelector(".brand__logo--white");
+  if (whiteLogo) {
+    var whiteTest = new Image();
+    whiteTest.onload = function () { whiteLogo.closest(".brand").classList.add("haswhite"); };
+    whiteTest.src = whiteLogo.getAttribute("src");
+  }
 
-  /* ---- Nav: elevate on scroll + mobile menu ---- */
+  /* ---- Nav: see-through over the hero, a white bar once you scroll
+     or open the menu ---- */
   var nav = document.getElementById("nav");
-  window.addEventListener("scroll", function () {
-    if (nav) nav.classList.toggle("scrolled", window.scrollY > 20);
-  }, { passive: true });
-
   var burger = document.getElementById("burger");
   var navLinks = document.getElementById("navLinks");
+  function navState() {
+    if (!nav) return;
+    var menuOpen = !!(navLinks && navLinks.classList.contains("open"));
+    nav.classList.toggle("solid", window.scrollY > 20 || menuOpen);
+  }
+  window.addEventListener("scroll", navState, { passive: true });
+  navState();
+
   if (burger && navLinks) {
+    var closeMenu = function () {
+      navLinks.classList.remove("open");
+      burger.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+      navState();
+    };
     burger.addEventListener("click", function () {
       var open = navLinks.classList.toggle("open");
       burger.classList.toggle("open", open);
       burger.setAttribute("aria-expanded", open ? "true" : "false");
+      navState();
     });
-    navLinks.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-        burger.classList.remove("open");
-      });
+    navLinks.querySelectorAll("a:not(.navdrop__top)").forEach(function (a) {
+      a.addEventListener("click", closeMenu);
     });
   }
 
   /* ---- Services dropdown ----
-     Desktop opens on hover (CSS). On touch/narrow screens the first tap
-     opens the submenu instead of navigating; "View all services" and the
-     individual services still link through normally. ---- */
+     Desktop opens on hover (CSS). On touch/narrow screens "Services" just
+     opens and closes its submenu; "View all services" and the individual
+     services link through (and close the phone menu). ---- */
   document.querySelectorAll(".navdrop").forEach(function (drop) {
     var top = drop.querySelector(".navdrop__top");
     if (!top) return;
@@ -141,9 +146,8 @@
     top.addEventListener("click", function (e) {
       var touchy = window.matchMedia("(max-width: 960px), (hover: none)").matches;
       if (!touchy) return;            // desktop: let it jump to #services
-      if (drop.classList.contains("open")) return;  // second tap follows the link
       e.preventDefault();
-      drop.classList.add("open");
+      drop.classList.toggle("open");
     });
 
     // close when tapping elsewhere
@@ -152,8 +156,18 @@
     });
   });
 
-  /* ---- Scroll reveal with a soft stagger between siblings ---- */
+  /* ---- Scroll motion ----
+     .reveal slides in from the left (with a quick stagger between siblings);
+     .wipe gets the panel wipe (see styles.css). Both start when they scroll
+     into view. Once a wipe finishes it is marked .done so hover effects and
+     shadows aren't clipped any more. */
   var reveals = document.querySelectorAll(".reveal");
+  var wipes = document.querySelectorAll(".wipe");
+  wipes.forEach(function (el) {
+    el.addEventListener("animationend", function (e) {
+      if (e.target === el && e.animationName === "wipe-clip") el.classList.add("done");
+    });
+  });
   if ("IntersectionObserver" in window) {
     reveals.forEach(function (el) {
       var sibs = Array.prototype.filter.call(
@@ -161,7 +175,7 @@
         function (c) { return c.classList.contains("reveal"); }
       );
       var i = sibs.indexOf(el);
-      if (i > 0) el.style.transitionDelay = (i % 6) * 80 + "ms";
+      if (i > 0) el.style.transitionDelay = (i % 6) * 60 + "ms";
     });
     var io = new IntersectionObserver(
       function (entries) {
@@ -169,15 +183,17 @@
           if (e.isIntersecting) {
             e.target.classList.add("in");
             io.unobserve(e.target);
-            setTimeout(function () { e.target.style.transitionDelay = ""; }, 1300);
+            setTimeout(function () { e.target.style.transitionDelay = ""; }, 1000);
           }
         });
       },
       { threshold: 0.12 }
     );
     reveals.forEach(function (el) { io.observe(el); });
+    wipes.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add("in"); });
+    wipes.forEach(function (el) { el.classList.add("done"); });
   }
 
   /* ---- Image loading for [data-img] spots ----
@@ -243,329 +259,111 @@
   }
 
   /* =========================================================
-     Instant quote — service accordions + detail-aware estimator
+     Main-site quote form (in the popup): name, phone, address + city,
+     services, message. Emails the inbox via sendLeadEmail.
      ========================================================= */
-  var form = document.getElementById("quoteForm");
-  var svcs = [];
-  if (form) {
-    var estimateBox = document.getElementById("estimate");
-    var estimateValue = document.getElementById("estimateValue");
-    svcs = Array.prototype.slice.call(form.querySelectorAll(".svc"));
+  var qForm = document.getElementById("quoteForm");
+  if (qForm) {
+    var qBtn = document.getElementById("quoteSubmit");
+    var qErr = document.getElementById("quoteErr");
+    var qCard = document.getElementById("quoteCard");
 
-    /* -- accordion open/close on checkbox -- */
-    svcs.forEach(function (svc) {
-      var check = svc.querySelector(".svc__check");
-      svc.classList.toggle("on", check.checked);
-      check.addEventListener("change", function () {
-        svc.classList.toggle("on", check.checked);
-      });
+    qForm.querySelectorAll("input, select, textarea").forEach(function (el) {
+      var clear = function () { el.classList.remove("invalid"); };
+      el.addEventListener("input", clear);
+      el.addEventListener("change", clear);
     });
 
-    /* -- mark detail fields the user actually set (narrows the range) -- */
-    form.querySelectorAll(".svc__panel select, .svc__panel input").forEach(function (el) {
-      el.addEventListener("change", function () { el.dataset.touched = "1"; });
-    });
+    // arriving from a service page (index.html?service=gutters#quote) ticks that service.
+    // Older links used service=windows with scope=ext / scope=int.
+    var qParams = new URLSearchParams(location.search);
+    var wantSvc = qParams.get("service") || "";
+    if (wantSvc === "windows") wantSvc = qParams.get("scope") === "int" ? "intwindows" : "extwindows";
+    var wantBox = wantSvc && qForm.querySelector('[data-svc="' + wantSvc + '"]');
+    if (wantBox) wantBox.checked = true;
 
-    function val(svc, name) {
-      return svc.querySelector('[data-opt="' + name + '"]');
-    }
-    function num(svc, name) {
-      var el = val(svc, name);
-      return el ? parseFloat(el.value) || 0 : 0;
-    }
+    var qVal = function (n) { return qForm.querySelector('[name="' + n + '"]').value.trim(); };
+    var qShowErr = function (msg) {
+      qErr.textContent = msg;
+      qErr.classList.toggle("show", !!msg);
+    };
 
-    function calc() {
-      var size = parseFloat(document.getElementById("size").value) || 1;
-      var stories = parseFloat(document.getElementById("stories").value) || 1;
-
-      var total = 0;
-      var detailControls = 0, detailTouched = 0;
-      var extraUncertainty = 0;
-      var anyChecked = false;
-
-      svcs.forEach(function (svc) {
-        var check = svc.querySelector(".svc__check");
-        if (!check.checked) return;
-        anyChecked = true;
-
-        svc.querySelectorAll(".svc__panel select, .svc__panel input").forEach(function (el) {
-          detailControls++;
-          if (el.dataset.touched) detailTouched++;
-        });
-
-        var kind = svc.getAttribute("data-svc");
-        var sub = 0;
-
-        if (kind === "windows") {
-          var scope = val(svc, "scope").value;
-          var scopeBase = scope === "both" ? 330 : scope === "int" ? 165 : 200;
-          sub = scopeBase * size * stories;
-          sub += num(svc, "skylights") + num(svc, "screens") + num(svc, "awning") + num(svc, "railings");
-        }
-
-        if (kind === "pressure") {
-          var surfaces = svc.querySelectorAll("[data-surface]:checked");
-          if (surfaces.length === 0) {
-            sub = 200 * size;
-            extraUncertainty += 0.06;
-          } else {
-            surfaces.forEach(function (s) { sub += parseFloat(s.getAttribute("data-surface")); });
-            sub *= size;
-            if (surfaces.length >= 3) sub *= 0.92;
-          }
-        }
-
-        if (kind === "house") {
-          sub = 380 * size * stories;
-          sub += num(svc, "roof");
-          if (val(svc, "siding").value === "unsure") extraUncertainty += 0.05;
-        }
-
-        if (kind === "gutters") {
-          sub = num(svc, "gutterStories") * size + num(svc, "gutterLast") + num(svc, "roofClean");
-        }
-
-        if (kind === "sealcoat") {
-          sub = (num(svc, "sealSurface") + num(svc, "sealSize")) * size +
-                num(svc, "sealFinish") + num(svc, "sealPrep");
-        }
-
-        if (kind === "holiday") {
-          sub = num(svc, "holidayLength") * size +
-                num(svc, "holidayLights") +
-                num(svc, "holidayExtras") +
-                num(svc, "holidayTakedown");
-        }
-
-        total += sub;
+    function qValid() {
+      var first = null;
+      ["name", "phone", "address", "city"].forEach(function (n) {
+        var el = qForm.querySelector('[name="' + n + '"]');
+        var bad = !el.value.trim();
+        el.classList.toggle("invalid", bad);
+        if (bad && !first) first = el;
       });
-
-      if (!anyChecked) return null;
-
-      var checkedCount = svcs.filter(function (s) { return s.querySelector(".svc__check").checked; }).length;
-      if (checkedCount >= 3) total *= 0.93;
-
-      var completeness = detailControls ? detailTouched / detailControls : 0;
-      var spread = 0.20 - 0.13 * completeness + extraUncertainty;
-
-      return { low: total * (1 - spread), high: total * (1 + spread) };
+      if (first) {
+        first.focus();
+        qShowErr("Please fill in the highlighted fields.");
+        return false;
+      }
+      // catch mistyped numbers before they cost a lead
+      var d = phoneDigits(qVal("phone"));
+      if (d.length !== 10 || /^(\d)\1{9}$/.test(d) || d.charAt(0) === "0" || d.charAt(0) === "1") {
+        var ph = qForm.querySelector('[name="phone"]');
+        ph.classList.add("invalid");
+        ph.focus();
+        qShowErr("That phone number doesn't look right. Please check it and try again.");
+        return false;
+      }
+      return true;
     }
 
-    function money(n) {
-      return "$" + Math.round(n / 5) * 5;
-    }
-
-    function validate() {
-      var ok = true, first = null;
-      ["name", "phone", "email", "address"].forEach(function (n) {
-        var input = form.querySelector('[name="' + n + '"]');
-        var bad = !input.value.trim() ||
-          (n === "email" && !/^\S+@\S+\.\S+$/.test(input.value.trim()));
-        input.classList.toggle("invalid", bad);
-        if (bad && !first) first = input;
-        if (bad) ok = false;
-      });
-      if (first) first.focus();
-      return ok;
-    }
-    form.querySelectorAll("input").forEach(function (i) {
-      i.addEventListener("input", function () { i.classList.remove("invalid"); });
-    });
-
-    form.addEventListener("submit", function (e) {
+    qForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!validate()) return;
-      var r = calc();
-      if (!r) {
-        estimateValue.textContent = "Select a service";
-        estimateBox.hidden = false;
-        return;
-      }
-      estimateBox.hidden = false;
-      animateRange(estimateValue, r.low, r.high);
-      estimateBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
+      qShowErr("");
+      if (!qValid()) return;
 
-    form.addEventListener("change", function () {
-      if (estimateBox.hidden) return;
-      var r = calc();
-      if (r) estimateValue.textContent = money(r.low) + " – " + money(r.high);
-    });
-
-    function animateRange(el, low, high) {
-      var start = null, dur = 650;
-      function frame(t) {
-        if (!start) start = t;
-        var p = Math.min((t - start) / dur, 1);
-        var ease = 1 - Math.pow(1 - p, 3);
-        el.textContent = money(low * ease) + " – " + money(high * ease);
-        if (p < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    /* -- photo upload feedback -- */
-    var photoInput = document.getElementById("photoInput");
-    var uploadText = document.getElementById("uploadText");
-    var uploadBox = document.querySelector(".upload");
-    if (photoInput) {
-      photoInput.addEventListener("change", function () {
-        var n = photoInput.files.length;
-        uploadBox.classList.toggle("has", n > 0);
-        uploadText.textContent = n
-          ? "✓  " + n + " photo" + (n > 1 ? "s" : "") + " attached"
-          : "📷  Add photos of your home to help us quote faster";
-      });
-    }
-
-    /* =========================================================
-       Request Final Quote  →  emails the inbox via sendLeadEmail
-       (our server first, FormSubmit as the backup)
-       ========================================================= */
-    var LEAD_EMAIL = "jbroswc@gmail.com";
-
-    /* callbackOnly = customer skipped the details and just wants a phone call.
-       Returns the email's sections: one row per question, exactly as they answered it. */
-    function collectRequest(callbackOnly) {
-      var f = function (n) { return form.querySelector('[name="' + n + '"]').value.trim(); };
-      var sel = function (id) {
-        var s = document.getElementById(id);
-        return s.options[s.selectedIndex].textContent;
-      };
-      var labelFor = function (el) {
-        // the label sits in the nearest wrapper: the half-width column, or the whole row
-        var l = el.closest("div").querySelector("label");
-        return l ? l.textContent.trim() : "";
-      };
-
-      var picked = svcs.filter(function (svc) { return svc.querySelector(".svc__check").checked; });
-      var sections = [{
-        title: callbackOnly ? "Callback request: they want a phone call" : "Customer",
-        rows: [
-          ["Address", f("address")],
-          ["City", form.querySelector('[name="city"]').value],
-          ["Home size", sel("size")],
-          ["Stories", sel("stories")]
-        ]
-      }];
-      if (callbackOnly) {
-        sections[0].rows.push(["Services", "Skipped the details. Call them to sort it out."]);
-        return sections;
-      }
-
-      sections[0].rows.push(["Services picked", picked.map(function (svc) {
-        return svc.querySelector(".svc__name").textContent.trim();
-      }).join(", ") || "None"]);
-
-      picked.forEach(function (svc) {
-        var rows = [];
-        svc.querySelectorAll(".svc__panel select").forEach(function (s) {
-          rows.push([labelFor(s), s.options[s.selectedIndex].textContent.trim()]);
-        });
-        var surfaces = Array.prototype.map.call(svc.querySelectorAll("[data-surface]:checked"), function (c) {
-          return c.parentElement.textContent.trim();
-        });
-        var surfaceBox = svc.querySelector("[data-surface]");
-        if (surfaceBox) rows.push([surfaceBox.closest(".opt").querySelector("label").textContent.trim(), surfaces.join(", ") || "None picked"]);
-        sections.push({ title: svc.querySelector(".svc__name").textContent.trim(), rows: rows });
+      var name = qVal("name");
+      var phone = qVal("phone");
+      var services = Array.prototype.map.call(qForm.querySelectorAll('[name="svc"]:checked'), function (c) {
+        return c.value;
       });
 
-      var photos = photoInput && photoInput.files.length;
-      sections.push({
-        title: "Estimate",
-        rows: [["Instant estimate shown", estimateValue.textContent]].concat(
-          photos ? [["Photos", photos + " photo(s) to share. Reply to ask for them."]] : [])
-      });
-      return sections;
-    }
+      qBtn.disabled = true;
+      qBtn.textContent = "Sending…";
 
-    /* shared sender for both the full quote request and the callback request */
-    function sendLead(btn, opts) {
-      if (!validate()) return;
-      var name = form.querySelector('[name="name"]').value.trim();
-      var lead = {
+      sendLeadEmail({
         kind: "website",
         source: "Website quote form (jbroswc.ca)",
-        subject: opts.subject + name,
+        subject: "🌐 WEBSITE QUOTE: " + name,
         name: name,
-        phone: form.querySelector('[name="phone"]').value,
-        email: form.querySelector('[name="email"]').value.trim(),
-        sections: collectRequest(opts.callbackOnly)
-      };
-      var body = sectionsText(lead);
+        phone: phone,
+        email: "",
+        sections: [{
+          title: "Their request",
+          rows: [
+            ["Address", qVal("address")],
+            ["City", qVal("city")],
+            ["Services picked", services.join(", ") || "None"],
+            ["Message", qVal("message") || "(none)"]
+          ]
+        }]
+      }).then(function (sent) {
+        if (!sent) {
+          qBtn.disabled = false;
+          qBtn.textContent = "Didn't send — tap to retry";
+          qShowErr("That didn't send. Please call or text 778 957 0282.");
+          return;
+        }
+        if (window.fbq) fbq("track", "Lead"); // Meta Pixel conversion
 
-      if (!LEAD_EMAIL) {
-        window.location.href =
-          "mailto:jbroswc@gmail.com" +
-          "?subject=" + encodeURIComponent(opts.subject + name) +
-          "&body=" + encodeURIComponent(body);
-        btn.textContent = "✓ Opening your email, just hit send";
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = "Sending…";
-      sendLeadEmail(lead).then(function (sent) {
-          if (sent) {
-            btn.textContent = opts.done;
-            if (window.fbq) fbq("track", "Lead"); // Meta Pixel conversion
-          } else {
-            btn.disabled = false;
-            btn.textContent = "Didn't send — tap to retry";
-          }
-        });
-    }
-
-    var reqBtn = document.getElementById("requestQuote");
-    if (reqBtn) {
-      reqBtn.addEventListener("click", function () {
-        sendLead(reqBtn, { subject: "🌐 WEBSITE QUOTE: ", done: "✓ Request Sent" });
+        var safe = function (t) { var el = document.createElement("span"); el.textContent = t; return el.innerHTML; };
+        qCard.innerHTML =
+          '<div class="qw__done">' +
+          '<div class="qw__tick">✓</div>' +
+          '<h2 class="qw__title">Thanks, ' + safe(name.split(/\s+/)[0]) + "!</h2>" +
+          "<p>We got your request and we'll text or call you at " + safe(emailPhone(phone)) +
+          " as soon as possible, usually within the hour.</p>" +
+          '<a href="tel:7789570282" class="btn btn--ghost">Or call us now</a>' +
+          "</div>";
       });
-    }
-
-    var callBtn = document.getElementById("callMeBtn");
-    if (callBtn) {
-      callBtn.addEventListener("click", function () {
-        sendLead(callBtn, {
-          callbackOnly: true,
-          subject: "🌐 WEBSITE CALLBACK: ",
-          done: "✓ Got it — we'll call you shortly"
-        });
-      });
-    }
-  }
-
-  /* ---- Arriving from a service page: index.html?service=windows&scope=ext#quote
-     preselects that service in the form and highlights it ---- */
-  (function preselectFromUrl() {
-    var params = new URLSearchParams(window.location.search);
-    var kind = params.get("service");
-    if (!kind) return;
-
-    var svc = document.querySelector('.svc[data-svc="' + kind + '"]');
-    if (!svc) return;
-
-    // start clean so the arriving service is the only one ticked
-    document.querySelectorAll(".svc").forEach(function (s) {
-      s.querySelector(".svc__check").checked = false;
-      s.classList.remove("on");
     });
-
-    svc.querySelector(".svc__check").checked = true;
-    svc.classList.add("on");
-
-    var scope = params.get("scope");
-    if (scope) {
-      var scopeSel = svc.querySelector('[data-opt="scope"]');
-      if (scopeSel) { scopeSel.value = scope; scopeSel.dataset.touched = "1"; }
-    }
-
-    setTimeout(function () {
-      document.getElementById("quote").scrollIntoView({ behavior: "smooth", block: "start" });
-      svc.classList.add("flash");
-      setTimeout(function () { svc.classList.remove("flash"); }, 1800);
-    }, 300);
-  })();
+  }
 
   /* =========================================================
      Before / After — "slide to see results" bars (+ drag on image)
@@ -641,7 +439,7 @@
      Posts once to /api/lead, which writes the lead into the
      Notion CRM and emails it. Shows a thank-you on success.
      ========================================================= */
-  /* ---- Popup form: auto-opens on every page load, and from any [data-quote] button ---- */
+  /* ---- Popup form: opens from any [data-quote] button (and on every load of the ad page) ---- */
   var qm = document.getElementById("qmodal");
   if (qm) {
     var qPanelEl = qm.querySelector(".qmodal-panel");
@@ -668,12 +466,22 @@
 
     document.addEventListener("click", function (e) {
       var t = e.target.closest("[data-quote]");
-      if (t) { e.preventDefault(); qOpen(); return; }
+      if (t) {
+        e.preventDefault();
+        var msg = t.getAttribute("data-msg");
+        var box = msg && qm.querySelector('textarea[name="message"]');
+        if (box && !box.value) box.value = msg; // plan buttons say which plan
+        qOpen();
+        return;
+      }
       if (e.target.closest("[data-qclose]")) { e.preventDefault(); qClose(); }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && qm.classList.contains("open")) qClose();
     });
+
+    // main site: a link to index.html#quote (from the service pages) opens the form
+    if (!qm.hasAttribute("data-autoopen") && location.hash === "#quote") qOpen();
 
     // the ad page ships with the popup already open in its markup, so it shows on first paint.
     // Coming back with the Back button restores the old page from cache, so open it again.
@@ -1035,7 +843,7 @@
                 "</div>" +
                 '<div class="crbook">' +
                 '<iframe src="' + CR_BOOKING_URL + '" ' +
-                'title="Book a call with JBros" loading="lazy" ' +
+                'title="Book a call with Jbros" loading="lazy" ' +
                 'frameborder="0" scrolling="yes"></iframe>' +
                 "</div>" +
                 '<p class="crbook__note">Can\'t find a time that works? ' +

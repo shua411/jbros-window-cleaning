@@ -1,6 +1,6 @@
 /* =========================================================
    Vercel serverless function: emails a new lead or job applicant
-   to the JBros inbox through Resend (resend.com).
+   to the Jbros inbox through Resend (resend.com).
 
    Website quote requests and job applications are also saved into the
    Jbros CRM from here (ad leads are saved by api/lead.js instead).
@@ -151,7 +151,7 @@ export default async function handler(req, res) {
   ].join("\n");
 
   const body = {
-    from: process.env.RESEND_FROM || "JBros Leads <onboarding@resend.dev>",
+    from: process.env.RESEND_FROM || "Jbros Leads <onboarding@resend.dev>",
     to: [process.env.LEAD_EMAIL_TO || "jbroswc@gmail.com"],
     subject,
     html,
