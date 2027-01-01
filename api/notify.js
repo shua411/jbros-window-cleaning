@@ -17,12 +17,10 @@
 
    Environment variables set in Vercel:
      RESEND_API_KEY  — API key from resend.com (starts re_)
-     LEAD_EMAIL_TO   — optional, defaults to team@nemoexteriorcleaning.ca
-     RESEND_FROM     — optional, defaults to leads@nemoexteriorcleaning.ca
-                       (the domain is verified in Resend, so it can send to
-                       any address). Resend's shared sender onboarding@resend.dev
-                       only delivers to the address the Resend account was
-                       made with, so don't go back to it.
+     LEAD_EMAIL_TO   — optional, defaults to jbroswc@gmail.com
+     RESEND_FROM     — optional, defaults to Resend's shared sender, which
+                       can only deliver to the email the Resend account was
+                       made with (so sign up with jbroswc@gmail.com)
    ========================================================= */
 
 import { saveToCrm } from "./_crm.js";
@@ -153,8 +151,8 @@ export default async function handler(req, res) {
   ].join("\n");
 
   const body = {
-    from: process.env.RESEND_FROM || "Nemo Leads <leads@nemoexteriorcleaning.ca>",
-    to: [process.env.LEAD_EMAIL_TO || "team@nemoexteriorcleaning.ca"],
+    from: process.env.RESEND_FROM || "Nemo Leads <onboarding@resend.dev>",
+    to: [process.env.LEAD_EMAIL_TO || "jbroswc@gmail.com"],
     subject,
     html,
     text,
