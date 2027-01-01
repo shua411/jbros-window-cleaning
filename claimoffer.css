@@ -1,5 +1,5 @@
 /* =========================================================
-   Jbros — Meta ads landing page. One job: capture the lead.
+   Nemo — Meta ads landing page. One job: capture the lead.
    No nav, no distractions, mobile-first.
    ========================================================= */
 
@@ -10,7 +10,7 @@ h1,h2,h3,h4,h5{letter-spacing:.015em;line-height:1.08}
 .btn{--pad:.9rem 1.6rem;font-size:.92rem;letter-spacing:.07em;border-radius:999px}
 .btn--sm{--pad:.55rem 1.05rem;font-size:.82rem}
 .btn--lg{--pad:1.05rem 2rem;font-size:1rem}
-.btn--ghost:hover{color:var(--blue1);border-color:var(--blue2);box-shadow:0 8px 30px rgba(66,155,248,.18);transform:translateY(-2px)}
+.btn--ghost:hover{color:var(--blue1);border-color:var(--blue2);box-shadow:0 8px 30px rgba(0,255,255,.18);transform:translateY(-2px)}
 
 /* ---- header: logo + a tappable phone number, nothing else ---- */
 .lphead{padding:.9rem 0;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);
@@ -94,7 +94,7 @@ h1,h2,h3,h4,h5{letter-spacing:.015em;line-height:1.08}
 .lpform{
   background:#fff;border:1px solid var(--line);border-radius:22px;
   padding:clamp(1.4rem,3.5vw,2.2rem);
-  box-shadow:0 20px 60px rgba(15,30,60,.14);
+  box-shadow:0 20px 60px rgba(0,0,0,0.42);
 }
 .lpform h2{font-size:clamp(1.4rem,3vw,1.9rem);color:var(--text)}
 .lpform__sub{color:var(--muted);font-size:.9rem;margin:.4rem 0 1.5rem}
@@ -119,7 +119,7 @@ h1,h2,h3,h4,h5{letter-spacing:.015em;line-height:1.08}
 }
 .lpf textarea{resize:vertical;min-height:62px;line-height:1.55}
 .lpf input:focus,.lpf select:focus,.lpf textarea:focus{
-  outline:none;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(66,155,248,.18);
+  outline:none;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(0,255,255,.18);
 }
 .lpf input.invalid,.lpf select.invalid{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.15)}
 
@@ -134,7 +134,7 @@ h1,h2,h3,h4,h5{letter-spacing:.015em;line-height:1.08}
 }
 .lppick__opt input:checked+span{
   color:#fff;border-color:transparent;background:var(--grad);
-  box-shadow:0 6px 18px rgba(0,78,212,.3);
+  box-shadow:0 6px 18px rgba(0,212,230,.3);
 }
 
 .lpform button[type=submit]{margin-top:.5rem}
@@ -171,7 +171,7 @@ h1,h2,h3,h4,h5{letter-spacing:.015em;line-height:1.08}
 }
 /* the free one is the hero of the form */
 .lpsvc--free{
-  background:linear-gradient(135deg,rgba(16,170,98,.08),rgba(66,155,248,.06));
+  background:linear-gradient(135deg,rgba(16,170,98,.08),rgba(0,255,255,.06));
   border-color:rgba(16,170,98,.4);
   padding-bottom:1.1rem;
 }
@@ -228,7 +228,7 @@ h1,h2,h3,h4,h5{letter-spacing:.015em;line-height:1.08}
 .lpsent__tick{
   width:60px;height:60px;border-radius:50%;margin:0 auto 1.2rem;
   background:var(--grad);display:grid;place-items:center;
-  font-size:1.7rem;color:#fff;box-shadow:0 10px 30px rgba(0,78,212,.35);
+  font-size:1.7rem;color:#fff;box-shadow:0 10px 30px rgba(0,212,230,.35);
 }
 .lpsent h2{font-size:1.6rem;color:var(--text);margin-bottom:.7rem}
 .lpsent p{color:var(--muted);font-size:1rem;line-height:1.7;max-width:40ch;margin:0 auto 1.4rem}
@@ -382,8 +382,8 @@ h1,h2,h3,h4,h5{letter-spacing:.015em;line-height:1.08}
 .qo-form input.invalid,.qo-form select.invalid{border-color:#e5484d}
 .qo-btn{width:100%;margin-top:2px;padding:19px 16px;border:1px solid rgba(0,0,0,.08);border-radius:14px;cursor:pointer;
   background:var(--grad);color:#fff;font-family:inherit;font-size:16.5px;font-weight:700;letter-spacing:-.005em;
-  box-shadow:0 10px 26px rgba(66,155,248,.35);transition:background .18s,transform .18s}
-.qo-btn:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(66,155,248,.45)}
+  box-shadow:0 10px 26px rgba(0,255,255,.35);transition:background .18s,transform .18s}
+.qo-btn:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(0,255,255,.45)}
 .qo-btn:disabled{opacity:.7;cursor:default;transform:none}
 .qo-foot{display:flex;justify-content:center;gap:22px;margin:16px 0 0;font-size:13.5px;color:#8a8a8a}
 .qo-foot span:first-child{color:#333;font-weight:500}
@@ -407,3 +407,33 @@ h1,h2,h3,h4,h5{letter-spacing:.015em;line-height:1.08}
 .lppolicy a:not(.btn){color:var(--blue1);text-decoration:underline;text-underline-offset:2px}
 .lppolicy b{color:var(--text)}
 .lppolicy__back{margin-top:1.6rem}
+
+/* =========================================================
+   Nemo rebrand: the ad pages and the privacy policy go black too.
+   These override the light panels above; text sitting on cyan is black.
+   ========================================================= */
+.lphead{background:rgba(0,0,0,.88);border-bottom:1px solid rgba(0,255,255,.2)}
+.lpform{background:#0c0d0f;border-color:var(--line2)}
+.lpf input,.lpf select,.lpf textarea,.lppick__opt span,.lpsvc,.qf input,.qf select{background-color:#16181b;border-color:#2c3035;color:#fff}
+.qf input::placeholder,.qf select:required:invalid{color:#7d868f}
+.lppick__opt input:checked+span,.lpsent__tick,.lpsvc__tick{color:#000}
+.lpest{background:#111214}
+.lpsvc__tag,.lpsvc__note b,.lpest__row--free b{color:#4ade80}
+.btn--grad{color:#000}
+
+/* offer popup */
+.qmodal-panel{background:#0c0d0f;border:1px solid var(--line2)}
+.qmodal-x{background:#16181b;border-color:#2c3035;color:#fff}
+.qmodal-x:hover{background:#202327;color:#fff}
+.qo-card{background:#16181b;border-color:#2c3035}
+.qmodal .qoffer .qo-title{color:#b8c0c8}
+.qo-title b{color:#fff}
+.qo-was{color:#7d868f}
+.qo-now{color:#4cc25a}
+.qo-now small{color:#9aa3ad}
+.qo-tag{background:#000;border:1px solid #2c3035}
+.qo-form input,.qo-form select{background-color:#16181b;border-color:#2c3035;color:#fff}
+.qo-form input::placeholder,.qo-form select:required:invalid{color:#7d868f}
+.qo-form select option{background:#16181b;color:#fff}
+.qo-btn{color:#000}
+.qo-foot span:first-child{color:#d3d9df}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jbroswc.ca/sitemap.xml
+Sitemap: https://www.nemoexteriorcleaning.ca/sitemap.xml

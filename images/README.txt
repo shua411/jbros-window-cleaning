@@ -6,7 +6,7 @@ the site picks them up automatically the next time you refresh the
 page. That's it — no code edits required for any of these:
 
   LOGO
-    images/logo.png                 your round Jbros logo
+    images/logo.png                 your round Nemo logo
                                     (export it as a PNG with a
                                     TRANSPARENT background, not white —
                                     it sits on a black site and glows blue)
@@ -49,7 +49,7 @@ images" and it's a 30-second change.
 
 HOW TO SAVE FILES HERE
 ----------------------
-1. Open this folder in Finder:  Jbros Website → images
+1. Open this folder in Finder:  Nemo Website → images
 2. Drag your photo in (from Photos, Downloads, AirDrop, etc.)
 3. Click its name and rename it EXACTLY as listed above
    (lowercase, .jpg or .png as shown)

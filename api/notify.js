@@ -1,6 +1,6 @@
 /* =========================================================
    Vercel serverless function: emails a new lead or job applicant
-   to the Jbros inbox through Resend (resend.com).
+   to the Nemo inbox through Resend (resend.com).
 
    Website quote requests and job applications are also saved into the
    Jbros CRM from here (ad leads are saved by api/lead.js instead).
@@ -119,7 +119,7 @@ export default async function handler(req, res) {
     : clean(d.phone, 40);
   const tel = digits.length === 10 ? `tel:+1${digits}` : "";
   // Gmail on iPhone drops sms: links, so Text goes through our bridge page (api/call.js)
-  const sms = digits.length === 10 ? `https://www.jbroswc.ca/api/call?n=${digits}&t=text` : "";
+  const sms = digits.length === 10 ? `https://www.nemoexteriorcleaning.ca/api/call?n=${digits}&t=text` : "";
 
   const sectionHtml = sections.map((s) => `
   ${s.title ? `<p style="margin:22px 0 8px;font-size:13px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#666">${esc(s.title)}</p>` : ""}
@@ -151,7 +151,7 @@ export default async function handler(req, res) {
   ].join("\n");
 
   const body = {
-    from: process.env.RESEND_FROM || "Jbros Leads <onboarding@resend.dev>",
+    from: process.env.RESEND_FROM || "Nemo Leads <onboarding@resend.dev>",
     to: [process.env.LEAD_EMAIL_TO || "jbroswc@gmail.com"],
     subject,
     html,

@@ -1,10 +1,10 @@
 /* =========================================================
-   Jbros — careers page. Deliberately a different feel from the
+   Nemo — careers page. Deliberately a different feel from the
    customer site: darker, bolder, no sales nav, no storefront.
    ========================================================= */
 
 body.careers{
-  background:#080d17;
+  background:#000;
   color:#e8edf5;
 }
 
@@ -16,7 +16,7 @@ body.careers{
   font-size:.82rem;color:rgba(255,255,255,.55);
   transition:color .2s;white-space:nowrap;
 }
-.crheader__back:hover{color:#9ccafc}
+.crheader__back:hover{color:#8cffff}
 
 /* ---- opening screen: headline fills the view, nothing else ---- */
 .crhero{
@@ -30,8 +30,8 @@ body.careers{
 .crhero__glow{
   position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(50% 60% at 18% 0%,rgba(0,78,212,.55),transparent 70%),
-    radial-gradient(40% 55% at 85% 40%,rgba(66,155,248,.22),transparent 70%);
+    radial-gradient(50% 60% at 18% 0%,rgba(0,212,230,.55),transparent 70%),
+    radial-gradient(40% 55% at 85% 40%,rgba(0,255,255,.22),transparent 70%);
   filter:blur(8px);
 }
 /* same width as the cards below so the block lines up over them,
@@ -69,7 +69,7 @@ body.careers{
   letter-spacing:.24em;text-transform:uppercase;
   transition:color .3s;
 }
-.crscroll:hover{color:#9ccafc}
+.crscroll:hover{color:#8cffff}
 .crscroll__arrow{display:block;animation:crscrollbob 1.9s ease-in-out infinite}
 .crscroll__arrow svg{width:22px;height:22px;display:block}
 @keyframes crscrollbob{
@@ -95,7 +95,7 @@ body.careers{
   letter-spacing:.02em;text-transform:uppercase;
   color:var(--blue2);
   line-height:1.1;margin-bottom:1.6rem;
-  text-shadow:0 2px 26px rgba(0,78,212,.45);
+  text-shadow:0 2px 26px rgba(0,212,230,.45);
 }
 
 /* ---- who we are ---- */
@@ -127,7 +127,7 @@ body.careers{
   content:"";position:absolute;left:-1.9rem;top:.5em;
   width:12px;height:12px;border-radius:50%;
   background:#fff;
-  box-shadow:0 0 0 4px #080d17,0 0 12px rgba(255,255,255,.45);
+  box-shadow:0 0 0 4px #000,0 0 12px rgba(255,255,255,.45);
 }
 
 
@@ -156,8 +156,8 @@ body.careers{
 }
 .crslide.active .crslide__card{
   opacity:1;transform:none;
-  border-color:rgba(66,155,248,.4);
-  background:rgba(66,155,248,.07);
+  border-color:rgba(0,255,255,.4);
+  background:rgba(0,255,255,.07);
 }
 .crslide__card h3{font-size:clamp(1.15rem,2.6vw,1.6rem);color:#fff;margin-bottom:.6rem;line-height:1.25}
 .crslide__card p{font-size:clamp(.92rem,1.7vw,1.1rem);color:rgba(232,237,245,.68);line-height:1.7}
@@ -177,7 +177,7 @@ body.careers{
   display:flex;align-items:center;
   padding:clamp(2rem,5vh,3.5rem) 0;
   background:
-    radial-gradient(62% 58% at 50% 50%,rgba(0,78,212,.28),transparent 72%);
+    radial-gradient(62% 58% at 50% 50%,rgba(0,212,230,.28),transparent 72%);
 }
 .crstat{
   font-size:clamp(1.6rem,5vw,3.4rem);
@@ -206,7 +206,7 @@ body.careers{
 .crask{
   padding:clamp(5rem,20vh,10rem) 0 0;
   background:
-    radial-gradient(62% 55% at 50% 50%,rgba(0,78,212,.2),transparent 72%);
+    radial-gradient(62% 55% at 50% 50%,rgba(0,212,230,.2),transparent 72%);
 }
 .crask__head{
   font-size:clamp(1.8rem,6.2vw,3.6rem);color:#fff;line-height:1.04;
@@ -261,11 +261,11 @@ body.careers{
   font-size:.85rem;color:rgba(232,237,245,.7);
   transition:.2s;user-select:none;white-space:nowrap;
 }
-.crpick__opt:hover span{border-color:rgba(66,155,248,.4);color:#fff}
+.crpick__opt:hover span{border-color:rgba(0,255,255,.4);color:#fff}
 .crpick__opt input:checked+span{
-  color:#fff;border-color:transparent;
+  color:#000;border-color:transparent;
   background:var(--grad);
-  box-shadow:0 6px 20px rgba(0,78,212,.45);
+  box-shadow:0 6px 20px rgba(0,212,230,.45);
 }
 
 /* contact fields */
@@ -288,7 +288,7 @@ body.careers{
 .crfield input::placeholder,.crfield textarea::placeholder{color:rgba(232,237,245,.3)}
 .crfield input:focus,.crfield textarea:focus{
   outline:none;border-color:var(--blue2);
-  box-shadow:0 0 0 3px rgba(66,155,248,.22);
+  box-shadow:0 0 0 3px rgba(0,255,255,.22);
 }
 .crfield input.invalid{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.2)}
 
@@ -304,8 +304,8 @@ body.careers{
 .crsent__tick{
   width:56px;height:56px;border-radius:50%;margin:0 auto 1.1rem;
   background:var(--grad);display:grid;place-items:center;
-  font-size:1.6rem;color:#fff;
-  box-shadow:0 10px 30px rgba(0,78,212,.5);
+  font-size:1.6rem;color:#000;
+  box-shadow:0 10px 30px rgba(0,212,230,.5);
 }
 .crsent h2{font-size:1.5rem;color:#fff;margin-bottom:.6rem}
 .crsent p{color:rgba(232,237,245,.65);font-size:.95rem;line-height:1.65;max-width:42ch;margin-inline:auto}
@@ -325,12 +325,12 @@ body.careers{
   text-align:center;margin-top:1rem;
   color:rgba(232,237,245,.55);font-size:.85rem;
 }
-.crbook__note a{color:#9ccafc;font-weight:600}
+.crbook__note a{color:#8cffff;font-weight:600}
 .crbook__note a:hover{color:#fff}
 
 .crfoot{text-align:center;margin-top:2rem}
 .crfoot p{color:rgba(232,237,245,.5);font-size:.88rem}
-.crfoot a{color:#9ccafc;font-weight:600}
+.crfoot a{color:#8cffff;font-weight:600}
 .crfoot a:hover{color:#fff}
 
 @media (max-width:640px){
@@ -378,13 +378,13 @@ body.careers{
   transition:border-color .3s,background .3s,transform .3s,box-shadow .3s;
 }
 .crrolecard:hover{
-  border-color:rgba(66,155,248,.5);background:rgba(66,155,248,.08);
+  border-color:rgba(0,255,255,.5);background:rgba(0,255,255,.08);
   transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,40,120,.35);
 }
 .crrolecard__icon{
   width:58px;height:58px;border-radius:16px;display:grid;place-items:center;
-  color:#fff;background:var(--grad);
-  box-shadow:0 10px 26px rgba(0,78,212,.45);margin-bottom:.3rem;
+  color:#000;background:var(--grad);
+  box-shadow:0 10px 26px rgba(0,212,230,.45);margin-bottom:.3rem;
 }
 .crrolecard__icon svg{width:34px;height:34px}
 .crrolecard h3{
