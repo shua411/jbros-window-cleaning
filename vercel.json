@@ -4,17 +4,17 @@
   "redirects": [
     {
       "source": "/invoice/:code",
-      "destination": "https://jbros-crm.pages.dev/invoice/:code",
+      "destination": "https://app.nemoexteriorcleaning.ca/invoice/:code",
       "permanent": false
     },
     {
       "source": "/quote/:code",
-      "destination": "https://jbros-crm.pages.dev/quote/:code",
+      "destination": "https://app.nemoexteriorcleaning.ca/quote/:code",
       "permanent": false
     },
     {
       "source": "/plan/:code",
-      "destination": "https://jbros-crm.pages.dev/plan/:code",
+      "destination": "https://app.nemoexteriorcleaning.ca/plan/:code",
       "permanent": false
     },
     {
